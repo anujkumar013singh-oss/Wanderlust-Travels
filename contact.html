@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Wanderlust Travels</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to contact page */
+        .contact-banner {
+            height: 50vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/267507/pexels-photo-267507.jpeg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        
+        .contact-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .contact-info {
+            width: 30%;
+        }
+        
+        .contact-form {
+            width: 65%;
+        }
+        
+        .contact-info-item {
+            margin-bottom: 30px;
+        }
+        
+        .contact-info-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info-item h3 i {
+            color: #3498db;
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .contact-info-item p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        .contact-form form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .form-row .form-group {
+            width: 48%;
+        }
+        
+        .map-container {
+            margin-top: 60px;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .office-info {
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .offices-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .office-card {
+            width: 30%;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .office-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .office-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .office-details {
+            padding: 20px;
+        }
+        
+        .office-details h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .office-details p {
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .contact-info,
+            .contact-form {
+                width: 100%;
+            }
+            
+            .contact-info {
+                margin-bottom: 40px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-row .form-group {
+                width: 100%;
+            }
+            
+            .offices-grid {
+                flex-direction: column;
+            }
+            
+            .office-card {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h1>Wanderlust <span>Travels</span></h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Contact Banner -->
+    <section class="contact-banner">
+        <div class="banner-content">
+            <h1>Contact Us</h1>
+            <p>We're here to help you plan your perfect journey. Reach out to our travel experts for personalized assistance.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="section-title">
+            <h2>Get in Touch</h2>
+            <p>We'd love to hear from you</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-info-item">
+                    <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+                    <p>123 Travel Street, Cityville</p>
+                    <p>Adventure State, Country 12345</p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <h3><i class="fas fa-phone"></i> Phone Numbers</h3>
+                    <p>General Inquiries: +1 234 567 8900</p>
+                    <p>Booking Support: +1 234 567 8901</p>
+                    <p>Customer Service: +1 234 567 8902</p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <h3><i class="fas fa-envelope"></i> Email Addresses</h3>
+                    <p>General Inquiries: info@wanderlust.com</p>
+                    <p>Bookings: bookings@wanderlust.com</p>
+                    <p>Support: support@wanderlust.com</p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                    <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                    <p>Saturday: 10:00 AM - 4:00 PM</p>
+                    <p>Sunday: Closed</p>
+                    <p>24/7 Emergency Travel Support Available</p>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name*</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name*</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address*</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="inquiryType">Type of Inquiry*</label>
+                        <select id="inquiryType" name="inquiryType" required>
+                            <option value="" disabled selected>Select an option</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="booking">Booking Information</option>
+                            <option value="package">Custom Package Request</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="support">Support</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message*</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Map -->
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.30591910525!2d-74.25986432970718!3d40.69714941680757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1627309375783!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        
+        <!-- Global Offices -->
+        <div class="office-info">
+            <div class="section-title">
+                <h2>Our Global Offices</h2>
+                <p>Visit us at one of our international locations</p>
+            </div>
+            
+            <div class="offices-grid">
+                <div class="office-card">
+                    <div class="office-img" style="background-image: url('https://images.pexels.com/photos/721981/pexels-photo-721981.jpeg');"></div>
+                    <div class="office-details">
+                        <h3>New York</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Broadway, New York, NY 10001</p>
+                        <p><i class="fas fa-phone"></i> +1 212 555 7890</p>
+                        <p><i class="fas fa-envelope"></i> newyork@wanderlust.com</p>
+                    </div>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-img" style="background-image: url('https://images.pexels.com/photos/17273492/pexels-photo-17273492.jpeg');"></div>
+                    <div class="office-details">
+                        <h3>London</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 45 Oxford Street, London, W1D 2DZ</p>
+                        <p><i class="fas fa-phone"></i> +44 20 7123 4567</p>
+                        <p><i class="fas fa-envelope"></i> london@wanderlust.com</p>
+                    </div>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-img" style="background-image: url('https://images.pexels.com/photos/1766215/pexels-photo-1766215.jpeg');"></div>
+                    <div class="office-details">
+                        <h3>Sydney</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 78 George Street, Sydney, NSW 2000</p>
+                        <p><i class="fas fa-phone"></i> +61 2 8765 4321</p>
+                        <p><i class="fas fa-envelope"></i> sydney@wanderlust.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive deals and travel inspiration directly to your inbox</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your Email Address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Wanderlust Travels</h3>
+                <p>Your trusted partner for unforgettable travel experiences since 2010.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street, City, Country</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                <p><i class="fas fa-envelope"></i> info@wanderlust.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>We Accept</h3>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Wanderlust Travels. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Form submission handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // In a real application, you would send this data to your server
+                    // For demo purposes, we'll just show an alert
+                    alert('Thank you for your message! We will get back to you soon.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

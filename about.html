@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Wanderlust Travels</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to about page */
+        .about-banner {
+            height: 50vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        
+        .about-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .about-section {
+            padding: 80px 0;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .about-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        
+        .about-text {
+            width: 48%;
+        }
+        
+        .about-image {
+            width: 48%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: #7f8c8d;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .mission-vision {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 80px;
+        }
+        
+        .mission, .vision {
+            width: 48%;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .mission h3, .vision h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mission h3 i, .vision h3 i {
+            color: #3498db;
+            margin-right: 15px;
+            font-size: 2rem;
+        }
+        
+        .mission p, .vision p {
+            color: #7f8c8d;
+            line-height: 1.8;
+        }
+        
+        .team-section {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .team-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .team-member {
+            width: 23%;
+            margin-bottom: 40px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .member-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center top;
+        }
+        
+        .member-info {
+            padding: 20px;
+        }
+        
+        .member-info h3 {
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .member-info p {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .member-social {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .member-social a {
+            color: #7f8c8d;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .member-social a:hover {
+            color: #3498db;
+        }
+        
+        .achievements {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+        
+        .achievement {
+            width: 23%;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .achievement i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .achievement h3 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .achievement p {
+            color: #7f8c8d;
+        }
+        
+        .testimonials {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .testimonial-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .testimonial-card {
+            width: 30%;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: '\201C';
+            font-size: 5rem;
+            color: #3498db;
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-text {
+            color: #7f8c8d;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #3498db;
+            font-size: 0.9rem;
+        }
+        
+        @media screen and (max-width: 992px) {
+            .team-member {
+                width: 48%;
+            }
+            
+            .achievement {
+                width: 48%;
+                margin-bottom: 20px;
+            }
+            
+            .achievements {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-text,
+            .about-image {
+                width: 100%;
+            }
+            
+            .about-image {
+                margin-top: 30px;
+                order: -1;
+            }
+            
+            .mission-vision {
+                flex-direction: column;
+            }
+            
+            .mission,
+            .vision {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+            
+            .testimonial-grid {
+                flex-direction: column;
+            }
+            
+            .testimonial-card {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media screen and (max-width: 576px) {
+            .team-member {
+                width: 100%;
+            }
+            
+            .achievement {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h1>Wanderlust <span>Travels</span></h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- About Banner -->
+    <section class="about-banner">
+        <div class="banner-content">
+            <h1>About Wanderlust Travels</h1>
+            <p>Discover our story, mission, and the passionate team behind your unforgettable travel experiences.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-container">
+            <!-- Our Story -->
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2010, Wanderlust Travels began with a simple yet powerful vision: to transform the way people experience the world. What started as a small team of passionate travelers in a tiny office has grown into a leading travel company with a global presence.</p>
+                    <p>Our journey began when our founders, avid travelers themselves, recognized a gap in the market for authentic, immersive travel experiences that went beyond the typical tourist attractions. They believed that travel should be transformative, educational, and deeply personal.</p>
+                    <p>Over the years, we've helped thousands of travelers create memories that last a lifetime. From solo adventurers to families seeking quality time together, we've crafted journeys that reflect our commitment to excellence, sustainability, and cultural respect.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.pexels.com/photos/380768/pexels-photo-380768.jpeg" alt="Wanderlust Travels Office">
+                </div>
+            </div>
+            
+            <!-- Mission & Vision -->
+            <div class="mission-vision">
+                <div class="mission">
+                    <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                    <p>At Wanderlust Travels, our mission is to create transformative travel experiences that inspire, educate, and connect people with the world's diverse cultures and environments. We strive to make travel accessible, sustainable, and enriching for everyone.</p>
+                    <p>We believe that travel has the power to break down barriers, challenge perspectives, and foster global understanding. Through carefully crafted itineraries and personalized service, we aim to help our clients discover not just new places, but new aspects of themselves.</p>
+                </div>
+                
+                <div class="vision">
+                    <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                    <p>We envision a world where travel is a force for good – enhancing cultural appreciation, supporting local communities, and preserving natural environments for future generations to enjoy.</p>
+                    <p>We aspire to be the world's most trusted travel partner, known for our integrity, innovation, and unwavering commitment to customer satisfaction. By pioneering sustainable travel practices and leveraging technology to enhance the travel experience, we aim to set new standards in the industry.</p>
+                </div>
+            </div>
+            
+            <!-- Our Team -->
+            <div class="team-section">
+                <div class="section-title">
+                    <h2>Meet Our Team</h2>
+                    <p>The passionate travel experts behind your extraordinary journeys</p>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-img" style="background-image: url('https://images.pexels.com/photos/789822/pexels-photo-789822.jpeg');"></div>
+                        <div class="member-info">
+                            <h3>Sarah Johnson</h3>
+                            <p>Founder & CEO</p>
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-img" style="background-image: url('https://images.pexels.com/photos/3760263/pexels-photo-3760263.jpeg');"></div>
+                        <div class="member-info">
+                            <h3>David Chen</h3>
+                            <p>Co-Founder & COO</p>
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-img" style="background-image: url('https://images.pexels.com/photos/11238659/pexels-photo-11238659.jpeg');"></div>
+                        <div class="member-info">
+                            <h3>Priya Patel</h3>
+                            <p>Head of Destinations</p>
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-img" style="background-image: url('https://images.pexels.com/photos/5313175/pexels-photo-5313175.jpeg');"></div>
+                        <div class="member-info">
+                            <h3>Michael Okonkwo</h3>
+                            <p>Customer Experience Director</p>
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="section-title">
+                <h2>Our Achievements</h2>
+                <p>Milestones that mark our journey of excellence</p>
+            </div>
+            
+            <div class="achievements">
+                <div class="achievement">
+                    <i class="fas fa-users"></i>
+                    <h3>50,000+</h3>
+                    <p>Happy Travelers</p>
+                </div>
+                
+                <div class="achievement">
+                    <i class="fas fa-globe-americas"></i>
+                    <h3>100+</h3>
+                    <p>Destinations</p>
+                </div>
+                
+                <div class="achievement">
+                    <i class="fas fa-award"></i>
+                    <h3>15+</h3>
+                    <p>Industry Awards</p>
+                </div>
+                
+                <div class="achievement">
+                    <i class="fas fa-handshake"></i>
+                    <h3>200+</h3>
+                    <p>Local Partners</p>
+                </div>
+            </div>
+            
+            <!-- Testimonials -->
+            <div class="testimonials">
+                <div class="section-title">
+                    <h2>What Our Clients Say</h2>
+                    <p>Real experiences from real travelers</p>
+                </div>
+                
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Wanderlust Travels organized our honeymoon to Bali.From the luxurious accommodations to the private tours and personalized experiences. Their exceptional planning and attention to detail truly exceeded all our expectations!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.pexels.com/photos/18983767/pexels-photo-18983767.jpeg" alt="Emma & James">
+                            </div>
+                            <div class="author-info">
+                                <h4>Emma & James</h4>
+                                <p>Honeymoon in Bali</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"As a solo traveler, safety and authentic experiences are my priority. Wanderlust delivered on both fronts during my South America adventure. Their local guides were knowledgeable and passionate, making me feel like a friend rather than a tourist."</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.pexels.com/photos/18205814/pexels-photo-18205814.jpeg" alt="Robert">
+                            </div>
+                            <div class="author-info">
+                                <h4>Robert</h4>
+                                <p>South America Explorer</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Taking our three children on an international trip seemed daunting, but Wanderlust made it seamless and enjoyable. Their family-friendly itinerary in Japan kept everyone engaged and created memories we'll cherish forever."</p>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.pexels.com/photos/5094011/pexels-photo-5094011.jpeg" alt="The Wilson Family">
+                            </div>
+                            <div class="author-info">
+                                <h4>The Wilson Family</h4>
+                                <p>Family Adventure in Japan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive deals and travel inspiration directly to your inbox</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your Email Address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Wanderlust Travels</h3>
+                <p>Your trusted partner for unforgettable travel experiences since 2010.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street, City, Country</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                <p><i class="fas fa-envelope"></i> info@wanderlust.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>We Accept</h3>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Wanderlust Travels. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Wanderlust Travels</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to destinations page */
+        .destination-banner {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/9686015/pexels-photo-9686015.jpeg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        
+        .destination-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .destination-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .destination-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .destination-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .destination-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .destination-img .location {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(52, 152, 219, 0.8);
+            color: white;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+        
+        .destination-details {
+            padding: 20px;
+        }
+        
+        .destination-details h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .destination-details p {
+            margin-bottom: 15px;
+            color: #7f8c8d;
+        }
+        
+        .destination-meta {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 15px;
+            color: #7f8c8d;
+        }
+        
+        .destination-meta span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .destination-meta i {
+            margin-right: 5px;
+            color: #3498db;
+        }
+        
+        .continent-filter {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            background-color: #f5f7fa;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 5px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .destination-details .rating {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        @media screen and (max-width: 1024px) {
+            .destination-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h1>Wanderlust <span>Travels</span></h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html" class="active">Destinations</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Destination Banner -->
+    <section class="destination-banner">
+        <div class="banner-content">
+            <h1>Explore Our Destinations</h1>
+            <p>Discover breathtaking locations around the world, from pristine beaches to majestic mountains and vibrant cities</p>
+        </div>
+    </section>
+
+    <!-- Destination Filters -->
+    <section class="destinations-section">
+        <div class="section-title">
+            <h2>Popular Destinations</h2>
+            <p>Find your perfect getaway from our curated collection</p>
+        </div>
+        
+        <div class="continent-filter">
+            <button class="filter-btn active" data-filter="all">All Destinations</button>
+            <button class="filter-btn" data-filter="asia">Asia</button>
+            <button class="filter-btn" data-filter="europe">Europe</button>
+            <button class="filter-btn" data-filter="americas">Americas</button>
+            <button class="filter-btn" data-filter="africa">Africa</button>
+            <button class="filter-btn" data-filter="oceania">Oceania</button>
+        </div>
+        
+        <div class="destination-grid">
+            <!-- Destination 1 - Bali -->
+            <div class="destination-item" data-continent="asia" id="bali">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/33710229/pexels-photo-33710229.jpeg');">
+                    <div class="location">Bali, Indonesia</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5/5)</span>
+                    </div>
+                    <h3>Tropical Paradise</h3>
+                    <p>Experience the perfect blend of stunning beaches, lush rice terraces, and vibrant cultural heritage in this Indonesian paradise.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: May-Sep</span>
+                        <span><i class="fas fa-clock"></i> 5-7 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Destination 2 - Santorini -->
+            <div class="destination-item" data-continent="europe" id="santorini">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/10627032/pexels-photo-10627032.jpeg');">
+                    <div class="location">Santorini, Greece</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4.9/5)</span>
+                    </div>
+                    <h3>Aegean Gem</h3>
+                    <p>Discover the iconic white-washed buildings with blue domes, perched on cliffs overlooking the crystal-clear Aegean Sea.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: Apr-Oct</span>
+                        <span><i class="fas fa-clock"></i> 4-6 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Destination 3 - Swiss Alps -->
+            <div class="destination-item" data-continent="europe" id="swiss">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/33712391/pexels-photo-33712391.jpeg');">
+                    <div class="location">Swiss Alps, Switzerland</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.7/5)</span>
+                    </div>
+                    <h3>Alpine Adventure</h3>
+                    <p>Explore breathtaking mountain landscapes, charming villages, and world-class skiing in the heart of Europe's most stunning mountain range.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: Dec-Mar (Winter), Jun-Sep (Summer)</span>
+                        <span><i class="fas fa-clock"></i> 7-10 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Destination 4 - Kyoto -->
+            <div class="destination-item" data-continent="asia">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/33682614/pexels-photo-33682614.jpeg');">
+                    <div class="location">Kyoto, Japan</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4.8/5)</span>
+                    </div>
+                    <h3>Cultural Heritage</h3>
+                    <p>Step back in time as you visit ancient temples, traditional gardens, and experience the timeless beauty of Japanese culture.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: Mar-May, Oct-Nov</span>
+                        <span><i class="fas fa-clock"></i> 4-7 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Destination 5 - Machu Picchu -->
+            <div class="destination-item" data-continent="americas">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/259967/pexels-photo-259967.jpeg');">
+                    <div class="location">Machu Picchu, Peru</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.6/5)</span>
+                    </div>
+                    <h3>Inca Wonder</h3>
+                    <p>Discover the ancient Incan citadel set high in the Andes Mountains, offering breathtaking views and mysterious historical significance.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: May-Sep</span>
+                        <span><i class="fas fa-clock"></i> 3-4 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Destination 6 - Cape Town -->
+            <div class="destination-item" data-continent="africa">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/33641351/pexels-photo-33641351.jpeg');">
+                    <div class="location">Cape Town, South Africa</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0/5)</span>
+                    </div>
+                    <h3>Coastal Beauty</h3>
+                    <p>Experience the stunning Table Mountain, pristine beaches, and vibrant culture in one of Africa's most beautiful coastal cities.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: Nov-Mar</span>
+                        <span><i class="fas fa-clock"></i> 5-8 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Destination 7 - Great Barrier Reef -->
+            <div class="destination-item" data-continent="oceania">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/4747784/pexels-photo-4747784.jpeg');">
+                    <div class="location">Great Barrier Reef, Australia</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.7/5)</span>
+                    </div>
+                    <h3>Underwater Paradise</h3>
+                    <p>Explore the world's largest coral reef system with its incredible marine life and stunning underwater landscapes.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: Jun-Oct</span>
+                        <span><i class="fas fa-clock"></i> 4-7 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Destination 8 - Paris -->
+            <div class="destination-item" data-continent="europe">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/3009663/pexels-photo-3009663.jpeg');">
+                    <div class="location">Paris, France</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4.9/5)</span>
+                    </div>
+                    <h3>City of Love</h3>
+                    <p>Immerse yourself in the romance, art, and culture of the French capital, home to iconic landmarks like the Eiffel Tower and Louvre Museum.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: Apr-Jun, Sep-Oct</span>
+                        <span><i class="fas fa-clock"></i> 4-7 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Destination 9 - New York -->
+            <div class="destination-item" data-continent="americas">
+                <div class="destination-img" style="background-image: url('https://images.pexels.com/photos/378570/pexels-photo-378570.jpeg');">
+                    <div class="location">New York City, USA</div>
+                </div>
+                <div class="destination-details">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5/5)</span>
+                    </div>
+                    <h3>The Big Apple</h3>
+                    <p>Experience the energy of the city that never sleeps, with its iconic skyline, Broadway shows, and diverse neighborhoods.</p>
+                    <div class="destination-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Best time: Apr-Jun, Sep-Nov</span>
+                        <span><i class="fas fa-clock"></i> 5-8 days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive deals and travel inspiration directly to your inbox</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your Email Address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Wanderlust Travels</h3>
+                <p>Your trusted partner for unforgettable travel experiences since 2010.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street, City, Country</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                <p><i class="fas fa-envelope"></i> info@wanderlust.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>We Accept</h3>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Wanderlust Travels. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Destination filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const destinationItems = document.querySelectorAll('.destination-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    destinationItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-continent') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Packages - Wanderlust Travels</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to packages page */
+        .packages-banner {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/3639869/pexels-photo-3639869.jpeg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        
+        .packages-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .packages-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .package-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            background-color: white;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .package-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .package-price {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        
+        .package-details {
+            padding: 20px;
+        }
+        
+        .package-details h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .package-details p {
+            margin-bottom: 15px;
+            color: #7f8c8d;
+        }
+        
+        .package-features {
+            margin-bottom: 20px;
+        }
+        
+        .package-features li {
+            margin-bottom: 8px;
+            color: #7f8c8d;
+            display: flex;
+            align-items: center;
+        }
+        
+        .package-features i {
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        .package-cta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .package-rating {
+            color: #f39c12;
+        }
+        
+        .package-type {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .package-type.family {
+            background-color: #27ae60;
+        }
+        
+        .package-type.adventure {
+            background-color: #e67e22;
+        }
+        
+        .package-type.luxury {
+            background-color: #9b59b6;
+        }
+        
+        .package-filter {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            background-color: #f5f7fa;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 5px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .package-duration {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #7f8c8d;
+        }
+        
+        .package-duration i {
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        @media screen and (max-width: 1024px) {
+            .package-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .package-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h1>Wanderlust <span>Travels</span></h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="packages.html" class="active">Packages</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Packages Banner -->
+    <section class="packages-banner">
+        <div class="banner-content">
+            <h1>Travel Packages</h1>
+            <p>Discover our carefully curated travel packages designed to provide unforgettable experiences at the best value</p>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages-section">
+        <div class="section-title">
+            <h2>Our Popular Packages</h2>
+            <p>Choose from our selection of premium travel experiences</p>
+        </div>
+        
+        <div class="package-filter">
+            <button class="filter-btn active" data-filter="all">All Packages</button>
+            <button class="filter-btn" data-filter="honeymoon">Honeymoon</button>
+            <button class="filter-btn" data-filter="family">Family</button>
+            <button class="filter-btn" data-filter="adventure">Adventure</button>
+            <button class="filter-btn" data-filter="luxury">Luxury</button>
+        </div>
+        
+        <div class="package-grid">
+            <!-- Package 1 -->
+            <div class="package-card" data-type="honeymoon">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/5108999/pexels-photo-5108999.jpeg');">
+                    <div class="package-price">$1,899</div>
+                    <div class="package-type">Honeymoon</div>
+                </div>
+                <div class="package-details">
+                    <h3>Romantic Maldives Getaway</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 7 Days / 6 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <p>Experience paradise with your loved one in this exclusive overwater villa package.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> Luxury overwater bungalow</li>
+                        <li><i class="fas fa-check-circle"></i> All-inclusive meals and drinks</li>
+                        <li><i class="fas fa-check-circle"></i> Couples spa treatment</li>
+                        <li><i class="fas fa-check-circle"></i> Private sunset cruise</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Package 2 -->
+            <div class="package-card" data-type="family">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/5857048/pexels-photo-5857048.jpeg');">
+                    <div class="package-price">$2,499</div>
+                    <div class="package-type family">Family</div>
+                </div>
+                <div class="package-details">
+                    <h3>Orlando Family Adventure</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 8 Days / 7 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <p>Create magical memories with your family at the world's most famous theme parks.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> 5-day theme park passes</li>
+                        <li><i class="fas fa-check-circle"></i> Family-friendly resort accommodation</li>
+                        <li><i class="fas fa-check-circle"></i> Character breakfast experience</li>
+                        <li><i class="fas fa-check-circle"></i> Airport transfers included</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Package 3 -->
+            <div class="package-card" data-type="adventure">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/11114520/pexels-photo-11114520.jpeg');">
+                    <div class="package-price">$1,699</div>
+                    <div class="package-type adventure">Adventure</div>
+                </div>
+                <div class="package-details">
+                    <h3>Costa Rica Eco Adventure</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 10 Days / 9 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4.9)</span>
+                    </div>
+                    <p>Explore the diverse ecosystems and thrilling activities in this tropical paradise.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> Rainforest zip-lining</li>
+                        <li><i class="fas fa-check-circle"></i> White water rafting</li>
+                        <li><i class="fas fa-check-circle"></i> Guided wildlife tours</li>
+                        <li><i class="fas fa-check-circle"></i> Eco-friendly accommodations</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Package 4 -->
+            <div class="package-card" data-type="luxury">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/209978/pexels-photo-209978.jpeg');">
+                    <div class="package-price">$3,299</div>
+                    <div class="package-type luxury">Luxury</div>
+                </div>
+                <div class="package-details">
+                    <h3>Greek Islands Luxury Cruise</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 12 Days / 11 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.7)</span>
+                    </div>
+                    <p>Indulge in the ultimate Mediterranean experience with this premium cruise package.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> Luxury cabin with private balcony</li>
+                        <li><i class="fas fa-check-circle"></i> Gourmet dining experiences</li>
+                        <li><i class="fas fa-check-circle"></i> Private island excursions</li>
+                        <li><i class="fas fa-check-circle"></i> Onboard spa treatments</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Package 5 -->
+            <div class="package-card" data-type="adventure">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/2409681/pexels-photo-2409681.jpeg');">
+                    <div class="package-price">$2,199</div>
+                    <div class="package-type adventure">Adventure</div>
+                </div>
+                <div class="package-details">
+                    <h3>New Zealand Explorer</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 14 Days / 13 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4.8)</span>
+                    </div>
+                    <p>Discover the breathtaking landscapes and adrenaline-pumping activities of New Zealand.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> Milford Sound cruise</li>
+                        <li><i class="fas fa-check-circle"></i> Queenstown bungee jumping</li>
+                        <li><i class="fas fa-check-circle"></i> Hobbiton movie set tour</li>
+                        <li><i class="fas fa-check-circle"></i> Rotorua geothermal experience</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Package 6 -->
+            <div class="package-card" data-type="honeymoon">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/6787672/pexels-photo-6787672.jpeg');">
+                    <div class="package-price">$1,799</div>
+                    <div class="package-type">Honeymoon</div>
+                </div>
+                <div class="package-details">
+                    <h3>Bali Romance Package</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 8 Days / 7 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.6)</span>
+                    </div>
+                    <p>Experience the perfect blend of romance, culture, and relaxation in beautiful Bali.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> Private villa with pool</li>
+                        <li><i class="fas fa-check-circle"></i> Couples massage treatments</li>
+                        <li><i class="fas fa-check-circle"></i> Romantic beach dinner</li>
+                        <li><i class="fas fa-check-circle"></i> Ubud cultural tour</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Package 7 -->
+            <div class="package-card" data-type="family">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/28298102/pexels-photo-28298102.jpeg');">
+                    <div class="package-price">$2,899</div>
+                    <div class="package-type family">Family</div>
+                </div>
+                <div class="package-details">
+                    <h3>Japan Family Discovery</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 10 Days / 9 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4.9)</span>
+                    </div>
+                    <p>Explore the fascinating blend of tradition and technology in Japan with your family.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> Tokyo Disneyland tickets</li>
+                        <li><i class="fas fa-check-circle"></i> Samurai and ninja experiences</li>
+                        <li><i class="fas fa-check-circle"></i> Bullet train journeys</li>
+                        <li><i class="fas fa-check-circle"></i> Family-friendly accommodations</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Package 8 -->
+            <div class="package-card" data-type="luxury">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/6825706/pexels-photo-6825706.jpeg');">
+                    <div class="package-price">$4,599</div>
+                    <div class="package-type luxury">Luxury</div>
+                </div>
+                <div class="package-details">
+                    <h3>Korean Safari Deluxe</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 12 Days / 11 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <p>Experience the ultimate safari adventure with luxury accommodations and exclusive game drives.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> 5-star luxury lodges</li>
+                        <li><i class="fas fa-check-circle"></i> Private game drives</li>
+                        <li><i class="fas fa-check-circle"></i> Hot air balloon safari</li>
+                        <li><i class="fas fa-check-circle"></i> Gourmet dining experiences</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Package 9 -->
+            <div class="package-card" data-type="adventure">
+                <div class="package-img" style="background-image: url('https://images.pexels.com/photos/12514447/pexels-photo-12514447.jpeg');">
+                    <div class="package-price">$1,999</div>
+                    <div class="package-type adventure">Adventure</div>
+                </div>
+                <div class="package-details">
+                    <h3>Peru Inca Trail Adventure</h3>
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> 9 Days / 8 Nights
+                    </div>
+                    <div class="package-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.7)</span>
+                    </div>
+                    <p>Trek the legendary Inca Trail and discover the wonders of ancient Peruvian civilization.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> Guided Inca Trail trek</li>
+                        <li><i class="fas fa-check-circle"></i> Machu Picchu sunrise tour</li>
+                        <li><i class="fas fa-check-circle"></i> Sacred Valley exploration</li>
+                        <li><i class="fas fa-check-circle"></i> Cusco city tour</li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="#" class="btn-small">View Details</a>
+                        <a href="contact.html" class="btn-small">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get exclusive deals and travel inspiration directly to your inbox</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your Email Address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Wanderlust Travels</h3>
+                <p>Your trusted partner for unforgettable travel experiences since 2010.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street, City, Country</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                <p><i class="fas fa-envelope"></i> info@wanderlust.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>We Accept</h3>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Wanderlust Travels. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Package filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const packageCards = document.querySelectorAll('.package-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    packageCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-type') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
